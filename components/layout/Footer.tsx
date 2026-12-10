@@ -1,19 +1,16 @@
 import Link from "next/link";
+import Image from "next/image";
 import { connectDB } from "@/lib/mongodb";
 import University from "@/models/University";
-
-const services = [
-  { href: "/services/certified-translation", label: "Certified Translation" },
-  { href: "/services/university-admissions", label: "University Admissions" },
-  { href: "/services/document-legalization", label: "Document Legalization" },
-];
+import Icon from "@/components/ui/Icon";
+import { site, services } from "@/lib/site";
 
 const company = [
   { href: "/about", label: "About Us" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms" },
+  { href: "/terms", label: "Terms of Service" },
 ];
 
 async function getFooterUniversities(): Promise<{ href: string; label: string }[]> {
@@ -34,41 +31,58 @@ export default async function Footer() {
   const universities = await getFooterUniversities();
 
   return (
-    <footer className="bg-navy-dark py-16 px-[5%] pb-8">
-      <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr] gap-12 mb-12">
-        <div>
-          <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-9 h-9 bg-gold rounded-lg flex items-center justify-center font-display text-lg font-bold text-navy-dark">
-              H
-            </div>
-            <div>
-              <div className="font-display text-[17px] font-semibold text-white leading-tight">
-                Horizon Group
-              </div>
-              <div className="text-[10px] font-light text-gray-horizon-300 tracking-widest uppercase">
-                Study Services
-              </div>
-            </div>
+    <footer className="bg-brand-950 text-white">
+      <div className="h-1 bg-sun" />
+      <div className="container-site pb-10 pt-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#fff] p-1.5">
+                <Image src="/logo.png" alt="" width={40} height={40} className="h-full w-auto object-contain" />
+              </span>
+              <span className="leading-none">
+                <span className="block font-display text-[18px] font-bold">Horizon Group</span>
+                <span className="mt-1 block text-[11px] font-medium uppercase tracking-[0.16em] text-white/50">{site.tagline}</span>
+              </span>
+            </Link>
+            <p className="mt-5 max-w-[320px] text-[14px] leading-relaxed text-white/60">
+              Your trusted partner for certified translation, university admissions, and document legalization in Ankara, Turkey.
+            </p>
+
+            <ul className="mt-6 flex flex-col gap-3 text-[14px] text-white/75">
+              <li className="flex items-start gap-3">
+                <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
+                <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">{site.address}</a>
+              </li>
+              {site.phones.map((p) => (
+                <li key={p.tel} className="flex items-center gap-3">
+                  <Icon name="phone" className="h-4 w-4 shrink-0 text-sun" />
+                  <a href={`tel:${p.tel}`} className="hover:text-white">{p.display}</a>
+                </li>
+              ))}
+              <li className="flex items-center gap-3">
+                <Icon name="mail" className="h-4 w-4 shrink-0 text-sun" />
+                <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a>
+              </li>
+            </ul>
           </div>
-          <p className="text-sm text-white/45 leading-relaxed max-w-[280px] mt-3">
-            Your trusted partner for certified translation, university admissions, and document legalization in Ankara, Turkey.
-          </p>
-          <div className="mt-5 flex flex-col gap-1.5">
-            <a href="tel:+905342154651" className="text-[13px] text-white/55 hover:text-gold-light transition-colors">📞 0534 215 46 51</a>
-            <a href="tel:+905398870830" className="text-[13px] text-white/55 hover:text-gold-light transition-colors">📞 0539 887 08 30</a>
-            <span className="text-[13px] text-white/55">📍 Meşrutiyet Cad. 10/59, Çankaya – Ankara</span>
-            <a href="https://www.horizonstudy.org" className="text-[13px] text-white/55 hover:text-gold-light transition-colors">🌐 www.horizonstudy.org</a>
-          </div>
+
+          <FooterCol title="Services" links={services.map((s) => ({ href: `/services/${s.slug}`, label: s.title }))} />
+          {universities.length > 0 ? (
+            <FooterCol title="Universities" links={universities} />
+          ) : (
+            <FooterCol title="Universities" links={[{ href: "/universities", label: "All partner universities" }]} />
+          )}
+          <FooterCol title="Company" links={company} />
         </div>
 
-        <FooterCol title="Services" links={services} />
-        {universities.length > 0 && <FooterCol title="Universities" links={universities} />}
-        <FooterCol title="Company" links={company} />
-      </div>
-
-      <div className="border-t border-white/[0.07] pt-7 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/30">
-        <span>© {new Date().getFullYear()} Horizon Group. All rights reserved.</span>
-        <span>Meşrutiyet Mah, Çankaya – Ankara, Turkey</span>
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 text-[13px] text-white/45 sm:flex-row">
+          <span>© {new Date().getFullYear()} Horizon Group Study Services. All rights reserved.</span>
+          <span className="flex items-center gap-2">
+            <Icon name="shield" className="h-4 w-4" />
+            Personal data processed in line with KVKK (Law No. 6698)
+          </span>
+        </div>
       </div>
     </footer>
   );
@@ -77,11 +91,11 @@ export default async function Footer() {
 function FooterCol({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h4 className="text-[13px] font-medium text-white tracking-wide uppercase mb-[18px]">{title}</h4>
-      <ul className="flex flex-col gap-2.5 list-none">
+      <h4 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white/45">{title}</h4>
+      <ul className="flex flex-col gap-3">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-[13px] text-white/45 hover:text-white/90 transition-colors no-underline">
+            <Link href={l.href} className="text-[14px] text-white/75 transition-colors hover:text-sun">
               {l.label}
             </Link>
           </li>

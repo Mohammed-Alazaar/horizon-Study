@@ -5,6 +5,7 @@ import { connectDB } from "@/lib/mongodb";
 import University from "@/models/University";
 import type { IDepartment } from "@/models/University";
 import CTASection from "@/components/home/CTASection";
+import Icon from "@/components/ui/Icon";
 
 async function getUniversity(slug: string) {
   try {
@@ -35,95 +36,98 @@ export default async function UniversityDetailPage({ params }: { params: Promise
   const hasPhd      = uni.phdDepartments?.length > 0;
   const hasAnyTable = hasBachelor || hasMaster || hasPhd;
 
+  const facts: { label: string; value: string; href?: string }[] = [
+    uni.city && { label: "City", value: uni.city },
+    uni.establishedYear && { label: "Established", value: String(uni.establishedYear) },
+    uni.localRank && { label: "Local rank", value: String(uni.localRank) },
+    uni.teachingLanguages?.length > 0 && { label: "Teaching languages", value: uni.teachingLanguages.join(" · ") },
+    uni.website && {
+      label: "Website",
+      value: uni.website.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+      href: uni.website.startsWith("http") ? uni.website : `https://${uni.website}`,
+    },
+    uni.tags?.length > 0 && { label: "Fields", value: uni.tags.join(", ") },
+  ].filter(Boolean);
+
+  const initials = (uni.shortName || uni.name || "").split(/\s+/).slice(0, 2).map((w: string) => w[0]).join("");
+
   return (
     <>
-      {/* Hero */}
-      <section className="py-16 px-[5%] bg-gray-50 dark:bg-[#0d1929]">
-        <div className="max-w-3xl mx-auto text-center">
-          {uni.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={uni.logoUrl} alt={uni.name} className="w-28 h-28 object-contain mx-auto mb-6 rounded-2xl bg-white dark:bg-[#111d2e] p-2 shadow-sm border border-gray-horizon-100 dark:border-[#1e2d42]" />
-          ) : (
-            <div className="w-28 h-28 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6 shadow-sm" style={{ background: uni.coverColor }}>
-              {uni.shortName?.slice(0, 2)}
+      {/* Header */}
+      <section className="border-b border-line bg-subtle">
+        <div className="container-site py-12 md:py-16">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+            <Link href="/" className="hover:text-accent">Home</Link>
+            <span className="text-line">/</span>
+            <Link href="/universities" className="hover:text-accent">Universities</Link>
+            <span className="text-line">/</span>
+            <span className="text-ink">{uni.name}</span>
+          </nav>
+          <div className="flex flex-col gap-7 md:flex-row md:items-center">
+            <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-[#fff] shadow-card">
+              {uni.logoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={uni.logoUrl} alt={uni.name} className="h-full w-full object-contain p-2" />
+              ) : (
+                <span className="font-display text-2xl font-bold text-brand-600">{initials}</span>
+              )}
             </div>
-          )}
-
-          <h1 className="font-display text-[clamp(26px,4vw,42px)] font-bold text-navy-dark dark:text-gray-100 mb-2">{uni.name}</h1>
-          {uni.shortName && uni.shortName !== uni.name && (
-            <p className="text-gray-horizon-500 dark:text-gray-400 text-base mb-5">{uni.shortName}</p>
-          )}
-
-          <div className="flex flex-wrap justify-center gap-2 mb-2">
-            {uni.city && (
-              <span className="inline-flex items-center gap-1 border border-gray-horizon-300 dark:border-[#1e2d42] rounded-full px-4 py-1.5 text-sm text-gray-horizon-700 dark:text-gray-300">
-                <span className="text-gray-horizon-400 dark:text-gray-500 text-xs">City</span>
-                <span className="font-medium">{uni.city}</span>
-              </span>
-            )}
-            {uni.establishedYear && (
-              <span className="inline-flex items-center gap-1 border border-gray-horizon-300 dark:border-[#1e2d42] rounded-full px-4 py-1.5 text-sm text-gray-horizon-700 dark:text-gray-300">
-                <span className="text-gray-horizon-400 dark:text-gray-500 text-xs">Est.</span>
-                <span className="font-medium">{uni.establishedYear}</span>
-              </span>
-            )}
-            {uni.localRank && (
-              <span className="inline-flex items-center gap-1 border border-gray-horizon-300 dark:border-[#1e2d42] rounded-full px-4 py-1.5 text-sm text-gray-horizon-700 dark:text-gray-300">
-                <span className="text-gray-horizon-400 dark:text-gray-500 text-xs">Rank</span>
-                <span className="font-medium">{uni.localRank}</span>
-              </span>
-            )}
+            <div className="flex-1">
+              <h1 className="font-display text-[clamp(28px,4vw,44px)] font-bold leading-tight tracking-[-0.025em] text-ink">{uni.name}</h1>
+              {uni.shortName && uni.shortName !== uni.name && <p className="mt-1 text-[16px] text-muted">{uni.shortName}</p>}
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className="btn-primary">Apply — Free Consultation</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Info Cards */}
-      <section className="py-10 px-[5%] bg-white dark:bg-[#111d2e] border-b border-gray-horizon-100 dark:border-[#1e2d42]">
-        <div className="max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-4">
-          {uni.localRank && <InfoCard label="Local Rank" value={String(uni.localRank)} />}
-          {uni.establishedYear && <InfoCard label="Established Year" value={String(uni.establishedYear)} />}
-          {uni.city && <InfoCard label="City" value={uni.city} />}
-          {uni.teachingLanguages?.length > 0 && <InfoCard label="Teaching Languages" value={uni.teachingLanguages.join(" · ")} />}
-          {uni.website && <InfoCard label="Website" value={uni.website} href={uni.website.startsWith("http") ? uni.website : `https://${uni.website}`} />}
-          {uni.tags?.length > 0 && <InfoCard label="Fields" value={uni.tags.join(", ")} />}
-        </div>
-      </section>
+      {/* Key facts */}
+      {facts.length > 0 && (
+        <section className="border-b border-line bg-surface">
+          <div className="container-site">
+            <dl className="grid grid-cols-2 divide-line sm:grid-cols-3 lg:grid-cols-6 lg:divide-x">
+              {facts.map((f) => (
+                <div key={f.label} className="py-6 lg:px-5 lg:first:pl-0">
+                  <dt className="mb-1 text-[12px] font-medium uppercase tracking-[0.1em] text-muted">{f.label}</dt>
+                  <dd className="text-[15px] font-semibold text-ink">
+                    {f.href ? (
+                      <a href={f.href} target="_blank" rel="noopener noreferrer" className="break-all text-accent hover:underline">{f.value}</a>
+                    ) : f.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       {/* About */}
       {uni.about && (
-        <section className="py-12 px-[5%] bg-white dark:bg-[#111d2e]">
-          <div className="max-w-3xl mx-auto">
-            <details open className="group">
-              <summary className="flex items-center justify-between cursor-pointer list-none mb-4">
-                <h2 className="font-display text-xl font-bold text-navy-dark dark:text-gray-100">About the University</h2>
-                <span className="text-gray-horizon-500 dark:text-gray-400 group-open:rotate-180 transition-transform">▲</span>
-              </summary>
-              <p className="text-gray-horizon-500 dark:text-gray-400 leading-relaxed text-base">{uni.about}</p>
-            </details>
+        <section className="py-14">
+          <div className="container-site max-w-4xl">
+            <h2 className="mb-4 font-display text-2xl font-bold tracking-[-0.01em] text-ink">About the university</h2>
+            <p className="text-[17px] leading-[1.8] text-muted">{uni.about}</p>
           </div>
         </section>
       )}
 
-      {/* Department Tables */}
+      {/* Department tables */}
       {hasAnyTable && (
-        <section className="py-12 px-[5%] bg-gray-50 dark:bg-[#0d1929]">
-          <div className="max-w-4xl mx-auto flex flex-col gap-10">
-            {hasBachelor && <DeptTable title="🎓 Bachelor Degree Programs" rows={uni.bachelorDepartments} />}
-            {hasMaster   && <DeptTable title="📚 Master Degree Programs"   rows={uni.masterDepartments} />}
-            {hasPhd      && <DeptTable title="🔬 PhD Programs"             rows={uni.phdDepartments} />}
+        <section className="border-t border-line bg-subtle py-14">
+          <div className="container-site flex max-w-5xl flex-col gap-12">
+            {hasBachelor && <DeptTable title="Bachelor's programs" icon="graduation" rows={uni.bachelorDepartments} />}
+            {hasMaster && <DeptTable title="Master's programs" icon="book" rows={uni.masterDepartments} />}
+            {hasPhd && <DeptTable title="PhD programs" icon="file" rows={uni.phdDepartments} />}
           </div>
         </section>
       )}
 
-      {/* Bottom CTA */}
-      <section className="py-12 px-[5%] bg-white dark:bg-[#111d2e] border-t border-gray-horizon-100 dark:border-[#1e2d42]">
-        <div className="max-w-3xl mx-auto flex flex-wrap gap-4">
-          <Link href="/contact" className="bg-gold text-navy-dark px-6 py-3 rounded-lg text-sm font-medium hover:bg-gold-light transition-colors">
-            Apply Now — Free Consultation
-          </Link>
-          <Link href="/universities" className="border border-gray-horizon-300 dark:border-[#1e2d42] text-gray-horizon-700 dark:text-gray-300 px-6 py-3 rounded-lg text-sm hover:border-navy dark:hover:border-gray-400 transition-colors">
-            ← All Universities
-          </Link>
+      <section className="border-t border-line py-10">
+        <div className="container-site flex max-w-5xl flex-wrap gap-3">
+          <Link href="/contact" className="btn-primary">Apply Now — Free Consultation</Link>
+          <Link href="/universities" className="btn-outline"><Icon name="arrowLeft" className="h-4 w-4" /> All universities</Link>
         </div>
       </section>
 
@@ -132,41 +136,32 @@ export default async function UniversityDetailPage({ params }: { params: Promise
   );
 }
 
-function InfoCard({ label, value, href }: { label: string; value: string; href?: string }) {
-  return (
-    <div className="border border-gray-horizon-100 dark:border-[#1e2d42] rounded-xl p-4 text-center bg-white dark:bg-[#0d1929]">
-      <div className="text-[11px] text-gray-horizon-400 dark:text-gray-500 uppercase tracking-wide mb-1">{label}</div>
-      {href ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className="text-base font-semibold text-blue hover:underline break-all">
-          {value}
-        </a>
-      ) : (
-        <div className="text-base font-semibold text-navy-dark dark:text-gray-100">{value}</div>
-      )}
-    </div>
-  );
-}
-
-function DeptTable({ title, rows }: { title: string; rows: IDepartment[] }) {
+function DeptTable({ title, icon, rows }: { title: string; icon: string; rows: IDepartment[] }) {
   return (
     <div>
-      <h3 className="font-display text-lg font-bold text-navy-dark dark:text-gray-100 mb-4">{title}</h3>
-      <div className="overflow-x-auto rounded-xl border border-gray-horizon-100 dark:border-[#1e2d42] bg-white dark:bg-[#111d2e]">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 dark:bg-[#0d1929] border-b border-gray-horizon-100 dark:border-[#1e2d42]">
+      <h3 className="mb-4 flex items-center gap-3 font-display text-xl font-bold text-ink">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-accent dark:bg-brand-900/50">
+          <Icon name={icon} className="h-5 w-5" />
+        </span>
+        {title}
+        <span className="text-[14px] font-medium text-muted">({rows.length})</span>
+      </h3>
+      <div className="card overflow-x-auto">
+        <table className="w-full text-[14px]">
+          <thead className="border-b border-line bg-subtle">
             <tr>
-              {["Department", "Language", "Tuition Fee", "Description"].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-gray-horizon-700 dark:text-gray-300 uppercase tracking-wide">{h}</th>
+              {["Department", "Language", "Tuition fee", "Description"].map((h) => (
+                <th key={h} className="px-5 py-3.5 text-left text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-line">
             {rows.map((row, i) => (
-              <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-[#111d2e]" : "bg-gray-50/60 dark:bg-[#0d1929]/60"}>
-                <td className="px-4 py-3 font-medium text-navy-dark dark:text-gray-100">{row.department}</td>
-                <td className="px-4 py-3 text-gray-horizon-700 dark:text-gray-300">{row.language}</td>
-                <td className="px-4 py-3 text-gray-horizon-700 dark:text-gray-300 whitespace-nowrap">{row.tuitionFee}</td>
-                <td className="px-4 py-3 text-gray-horizon-500 dark:text-gray-400 text-xs leading-relaxed">{row.description}</td>
+              <tr key={i} className="hover:bg-subtle/60">
+                <td className="px-5 py-3.5 font-medium text-ink">{row.department}</td>
+                <td className="px-5 py-3.5 text-muted">{row.language}</td>
+                <td className="whitespace-nowrap px-5 py-3.5 font-medium text-ink">{row.tuitionFee}</td>
+                <td className="px-5 py-3.5 text-[13px] leading-relaxed text-muted">{row.description}</td>
               </tr>
             ))}
           </tbody>

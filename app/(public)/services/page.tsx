@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CTASection from "@/components/home/CTASection";
+import PageHeader from "@/components/ui/PageHeader";
+import Icon from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
   title: "Our Services",
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    icon: "📝",
+    icon: "translate",
     title: "Certified Translation",
     slug: "certified-translation",
     desc: "We provide sworn and certified translation services to and from all languages, accepted by official authorities and institutions across Turkey and abroad.",
@@ -22,7 +24,7 @@ const services = [
     ],
   },
   {
-    icon: "🎓",
+    icon: "graduation",
     title: "University Admissions",
     slug: "university-admissions",
     desc: "We assist students in securing admissions to private universities, including application preparation, document submission, and follow-up until acceptance.",
@@ -35,7 +37,7 @@ const services = [
     ],
   },
   {
-    icon: "📋",
+    icon: "stamp",
     title: "Document Legalization",
     slug: "document-legalization",
     desc: "We manage the legalization of certificates and official documents through the Turkish Ministry of Foreign Affairs and relevant embassies.",
@@ -52,38 +54,37 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="py-20 px-[5%] bg-gradient-to-br from-navy-dark to-navy text-white text-center">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-xs font-medium tracking-[2px] uppercase text-gold-light mb-3">What We Do</div>
-          <h1 className="font-display text-[clamp(32px,4vw,52px)] font-bold mb-4">Our Services</h1>
-          <p className="text-white/65 text-lg leading-relaxed">
-            Everything you need to study in Turkey or legalize your documents, handled by certified professionals in Ankara.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="What we do"
+        title="Our services"
+        description="Everything you need to study in Turkey or legalize your documents, handled by certified professionals in Ankara."
+      />
 
-      <section className="py-20 px-[5%]">
-        <div className="max-w-5xl mx-auto flex flex-col gap-12">
+      <section className="section">
+        <div className="container-site flex flex-col gap-6">
           {services.map((s, i) => (
-            <div
-              key={s.slug}
-              className={`flex flex-col ${i % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"} gap-10 items-center`}
-            >
-              <div className="flex-1">
-                <div className="w-16 h-16 bg-blue/[0.08] rounded-2xl flex items-center justify-center text-[30px] mb-5">
-                  {s.icon}
+            <div key={s.slug} className="card grid grid-cols-1 overflow-hidden md:grid-cols-[1.1fr_1fr]">
+              <div className="p-8 md:p-10">
+                <div className="mb-7 flex items-center gap-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-50 text-accent dark:bg-brand-900/50">
+                    <Icon name={s.icon} className="h-6 w-6" />
+                  </span>
+                  <span className="font-display text-[14px] font-semibold text-muted/60">0{i + 1}</span>
                 </div>
-                <h2 className="font-display text-[28px] font-bold text-navy-dark mb-4">{s.title}</h2>
-                <p className="text-gray-horizon-500 text-base leading-[1.75] mb-6">{s.desc}</p>
-                <Link href={`/services/${s.slug}`} className="inline-block bg-gold text-navy-dark px-6 py-3 rounded-lg text-sm font-medium hover:bg-gold-light transition-colors">
-                  Learn More
+                <h2 className="mb-4 font-display text-[28px] font-bold tracking-[-0.02em] text-ink">{s.title}</h2>
+                <p className="mb-8 text-[16px] leading-[1.75] text-muted">{s.desc}</p>
+                <Link href={`/services/${s.slug}`} className="btn-primary">
+                  Learn more <Icon name="arrowRight" className="h-4 w-4" />
                 </Link>
               </div>
-              <div className="flex-1 bg-off-white rounded-2xl p-8">
-                <ul className="flex flex-col gap-3">
+              <div className="border-t border-line bg-subtle p-8 md:border-l md:border-t-0 md:p-10">
+                <div className="mb-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">What&apos;s included</div>
+                <ul className="flex flex-col gap-4">
                   {s.details.map((d) => (
-                    <li key={d} className="flex items-start gap-3 text-sm text-gray-horizon-700">
-                      <span className="text-gold mt-0.5">✓</span>
+                    <li key={d} className="flex items-start gap-3 text-[15px] text-ink">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sun text-brand-950">
+                        <Icon name="check" className="h-3 w-3" strokeWidth={3} />
+                      </span>
                       {d}
                     </li>
                   ))}

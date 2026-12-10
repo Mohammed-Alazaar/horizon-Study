@@ -6,7 +6,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <Navbar />
-      <main className="pt-[68px]">{children}</main>
+      <main>{children}</main>
       <Footer />
       <WhatsAppFloat />
     </>
