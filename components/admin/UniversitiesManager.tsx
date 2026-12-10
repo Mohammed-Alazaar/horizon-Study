@@ -10,6 +10,7 @@ interface University {
   name: string;
   shortName: string;
   city: string;
+  type: "" | "public" | "private";
   establishedYear: number | null;
   localRank: number | null;
   about: string;
@@ -26,7 +27,7 @@ interface University {
 }
 
 const empty: Omit<University, "_id"> = {
-  name: "", shortName: "", city: "Ankara", establishedYear: null, localRank: null,
+  name: "", shortName: "", city: "Ankara", type: "", establishedYear: null, localRank: null,
   about: "", website: "", teachingLanguages: [], logoUrl: "",
   coverColor: "linear-gradient(135deg,#0D2B55,#1A5FB4)", tags: [],
   bachelorDepartments: [], masterDepartments: [], phdDepartments: [],
@@ -58,6 +59,7 @@ export default function UniversitiesManager() {
         phdDepartments: u.phdDepartments ?? [],
         teachingLanguages: u.teachingLanguages ?? [],
         tags: u.tags ?? [],
+        type: u.type ?? "",
       }));
       setUniversities(safe);
     } catch {
@@ -183,6 +185,15 @@ export default function UniversitiesManager() {
                   <Field label="University Name *" value={editing.name} onChange={(v) => setEditing({ ...editing, name: v })} />
                   <Field label="Short Name *" value={editing.shortName} onChange={(v) => setEditing({ ...editing, shortName: v })} />
                   <Field label="City" value={editing.city} onChange={(v) => setEditing({ ...editing, city: v })} />
+                  <div>
+                    <label className="block text-xs font-medium text-ink/80 mb-1">Type</label>
+                    <select value={editing.type ?? ""} onChange={(e) => setEditing({ ...editing, type: e.target.value as University["type"] })}
+                      className="w-full border border-line rounded-xl px-4 py-2.5 text-sm bg-surface focus:outline-none focus:border-brand-500">
+                      <option value="">Not set</option>
+                      <option value="private">Private (foundation)</option>
+                      <option value="public">Public (state)</option>
+                    </select>
+                  </div>
                   <Field label="Website" value={editing.website} placeholder="https://..." onChange={(v) => setEditing({ ...editing, website: v })} />
                   <Field label="Established Year" type="number" value={editing.establishedYear?.toString() ?? ""}
                     onChange={(v) => setEditing({ ...editing, establishedYear: v ? Number(v) : null })} />

@@ -12,6 +12,8 @@ export interface IUniversity extends Document {
   slug: string;
   shortName: string;
   city: string;
+  /** "public" (state) or "private" (foundation) university; empty if unknown */
+  type: "" | "public" | "private";
   establishedYear: number | null;
   localRank: number | null;
   about: string;
@@ -45,6 +47,7 @@ const UniversitySchema = new Schema<IUniversity>(
     slug: { type: String, required: true, unique: true, trim: true },
     shortName: { type: String, required: true, trim: true },
     city: { type: String, default: "Ankara" },
+    type: { type: String, enum: ["", "public", "private"], default: "" },
     establishedYear: { type: Number, default: null },
     localRank: { type: Number, default: null },
     about: { type: String, default: "" },

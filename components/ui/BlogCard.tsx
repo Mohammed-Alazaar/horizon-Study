@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Icon from "./Icon";
 
-export default function BlogCard({ post }: { post: any }) {
+export default function BlogCard({ post, minRead = "min read" }: { post: any; minRead?: string }) {
   return (
     <Link href={`/blog/${post.slug}`} className="card card-hover group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-subtle">
@@ -23,7 +23,7 @@ export default function BlogCard({ post }: { post: any }) {
         <div className="mt-auto flex items-center gap-2 text-[13px] text-muted">
           <span>{post.author ?? "Horizon Group"}</span>
           <span aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1"><Icon name="clock" className="h-3.5 w-3.5" /> {post.readTime} min read</span>
+          <span className="inline-flex items-center gap-1"><Icon name="clock" className="h-3.5 w-3.5" /> {post.readTime} {minRead}</span>
         </div>
       </div>
     </Link>
