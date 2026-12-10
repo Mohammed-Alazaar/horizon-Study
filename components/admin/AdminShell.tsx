@@ -19,7 +19,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   useEffect(() => setOpen(false), [pathname]);
 
   // The login page renders on its own, without the sidebar.
-  if (pathname === "/admin/login") return <>{children}</>;
+  if (pathname === "/admin/login") return <div dir="ltr" lang="en" className="admin-ltr">{children}</div>;
 
   const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
 
@@ -59,7 +59,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   );
 
   return (
-    <div className="flex min-h-screen bg-subtle">
+    <div dir="ltr" lang="en" className="admin-ltr flex min-h-screen bg-subtle">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-line bg-surface lg:block">{sidebar}</aside>
 

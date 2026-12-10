@@ -10,6 +10,7 @@ export async function GET(_req: NextRequest) {
     ["Name",              "",                                          "Bachelor",  "e.g. Computer Engineering","English",  "$5,000 / year"],
     ["Short Name",        "",                                          "Bachelor",  "",                         "",         ""],
     ["City",              "Ankara",                                    "Master",    "e.g. Business Administration","English","$4,000 / year"],
+    ["Type",              "private",                                   "",          "",                         "",         ""],
     ["Established Year",  "",                                          "Master",    "",                         "",         ""],
     ["Local Rank",        "",                                          "PhD",       "e.g. Computer Science",    "English",  "$3,500 / year"],
     ["About",             "",                                          "PhD",       "",                         "",         ""],

@@ -87,6 +87,7 @@ export async function POST(req: NextRequest) {
         name:              info["Name"],
         shortName:         info["Short Name"] || info["Name"],
         city:              info["City"] || "Ankara",
+        type:              ["public", "private"].includes((info["Type"] || "").toLowerCase()) ? info["Type"].toLowerCase() : "",
         establishedYear:   Number(info["Established Year"]) || null,
         localRank:         Number(info["Local Rank"]) || null,
         about:             info["About"] || "",

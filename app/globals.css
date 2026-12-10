@@ -57,6 +57,21 @@ body {
   transition: background 0.2s, color 0.2s;
 }
 
+/* Arabic: one typeface for headings and body, slightly taller line height */
+[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-body), system-ui, sans-serif;
+  line-height: 1.75;
+}
+[dir="rtl"] .font-display {
+  font-family: var(--font-arabic), var(--font-display), system-ui, sans-serif;
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] [class*="tracking-["],
+[dir="rtl"] .tracking-wide,
+[dir="rtl"] .tracking-widest {
+  letter-spacing: 0 !important;
+}
+
 ::selection {
   background: #FFC72C;
   color: #0B1B33;
@@ -136,23 +151,32 @@ body {
   .rich h3 { @apply mb-2 mt-8 text-xl; }
   .rich p { @apply mb-5; }
   .rich ul,
-  .rich ol { @apply mb-6 flex flex-col gap-2.5 pl-0; }
+  .rich ol { @apply mb-6 flex flex-col gap-2.5 ps-0; }
   .rich ul > li {
-    @apply relative list-none pl-7;
+    @apply relative list-none ps-7;
   }
   .rich ul > li::before {
     content: "";
-    @apply absolute left-0 top-[0.7em] h-2 w-2 rounded-full bg-sun;
+    @apply absolute start-0 top-[0.7em] h-2 w-2 rounded-full bg-sun;
   }
-  .rich ol { @apply list-decimal pl-6; }
+  .rich ol { @apply list-decimal ps-6; }
   .rich strong { @apply font-semibold text-ink; }
   .rich a { @apply font-medium text-accent underline decoration-brand-200 underline-offset-4 hover:decoration-accent; }
   .rich img { @apply my-8 rounded-xl border border-line; }
-  .rich blockquote { @apply my-6 border-l-4 border-sun pl-5 italic text-ink; }
+  .rich blockquote { @apply my-6 border-s-4 border-sun ps-5 italic text-ink; }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* The admin dashboard stays in English (LTR) whatever the site language is */
+.admin-ltr,
+.admin-ltr .font-display {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+.admin-ltr .font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
 }

@@ -1,3 +1,4 @@
+import { getDict } from "@/lib/i18n/server";
 import Link from "next/link";
 
 export default function PageHeader({
@@ -13,12 +14,13 @@ export default function PageHeader({
   crumbs?: { href: string; label: string }[];
   children?: React.ReactNode;
 }) {
+  const t = getDict();
   return (
     <section className="relative overflow-hidden border-b border-line bg-subtle">
-      <HorizonArc className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] text-brand-200/60 dark:text-brand-800/40" />
+      <HorizonArc className="pointer-events-none absolute -end-40 -top-40 h-[520px] w-[520px] text-brand-200/60 dark:text-brand-800/40" />
       <div className="container-site relative py-14 md:py-20">
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-[13px] text-muted">
-          <Link href="/" className="hover:text-accent">Home</Link>
+          <Link href="/" className="hover:text-accent">{t.common.home}</Link>
           {crumbs.map((c) => (
             <span key={c.href} className="flex items-center gap-2">
               <span className="text-line">/</span>

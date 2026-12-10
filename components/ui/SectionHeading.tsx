@@ -24,7 +24,7 @@ export default function SectionHeading({
       {action && (
         <Link href={action.href} className="btn-outline whitespace-nowrap">
           {action.label}
-          <Icon name="arrowRight" className="h-4 w-4" />
+          <Icon name="arrowRight" className="h-4 w-4 rtl:-scale-x-100" />
         </Link>
       )}
     </div>
