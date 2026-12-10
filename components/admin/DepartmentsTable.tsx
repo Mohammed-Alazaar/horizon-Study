@@ -64,29 +64,29 @@ export default function DepartmentsTable({ level, label, rows: rowsProp, onChang
   }
 
   const bgHeader: Record<string, string> = {
-    bachelor: "bg-blue/[0.06]",
-    master: "bg-gold/[0.08]",
-    phd: "bg-navy/[0.06]",
+    bachelor: "bg-brand-50",
+    master: "bg-sun/[0.08]",
+    phd: "bg-subtle",
   };
 
   return (
-    <div className="border border-gray-horizon-100 rounded-xl overflow-hidden">
+    <div className="border border-line rounded-xl overflow-hidden">
       {/* Table header bar */}
       <div className={`flex items-center justify-between px-4 py-3 ${bgHeader[level]}`}>
-        <span className="text-sm font-semibold text-navy-dark">{label}</span>
+        <span className="text-sm font-semibold text-ink">{label}</span>
         <div className="flex items-center gap-2">
           {/* Download template */}
           <a
             href={`/api/excel/template?type=departments&level=${level}`}
             download
-            className="text-xs border border-gray-horizon-300 text-gray-horizon-700 px-3 py-1.5 rounded-lg hover:border-blue transition-colors flex items-center gap-1"
+            className="text-xs border border-line text-ink/80 px-3 py-1.5 rounded-lg hover:border-brand-300 transition-colors flex items-center gap-1"
           >
-            ⬇ Template
+            Template
           </a>
 
           {/* Import Excel */}
-          <label className={`text-xs border border-gray-horizon-300 text-gray-horizon-700 px-3 py-1.5 rounded-lg hover:border-blue transition-colors cursor-pointer flex items-center gap-1 ${importing ? "opacity-60 pointer-events-none" : ""}`}>
-            {importing ? "Importing…" : "📊 Import Excel"}
+          <label className={`text-xs border border-line text-ink/80 px-3 py-1.5 rounded-lg hover:border-brand-300 transition-colors cursor-pointer flex items-center gap-1 ${importing ? "opacity-60 pointer-events-none" : ""}`}>
+            {importing ? "Importing…" : "Import Excel"}
             <input type="file" accept=".xlsx,.xls,.csv" onChange={handleExcelImport} className="hidden" />
           </label>
 
@@ -94,7 +94,7 @@ export default function DepartmentsTable({ level, label, rows: rowsProp, onChang
           <button
             type="button"
             onClick={addRow}
-            className="text-xs bg-navy-dark text-white px-3 py-1.5 rounded-lg hover:bg-navy transition-colors"
+            className="text-xs bg-brand-600 text-white px-3 py-1.5 rounded-lg hover:bg-brand-700 transition-colors"
           >
             + Add Row
           </button>
@@ -106,22 +106,22 @@ export default function DepartmentsTable({ level, label, rows: rowsProp, onChang
       )}
 
       {rows.length === 0 ? (
-        <div className="text-center text-xs text-gray-horizon-500 py-6">
+        <div className="text-center text-xs text-muted py-6">
           No departments yet. Add a row or import an Excel file.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead className="bg-gray-50 border-b border-gray-horizon-100">
+            <thead className="bg-subtle border-b border-line">
               <tr>
                 {["Department", "Language", "Tuition Fee", "Description", ""].map((h) => (
-                  <th key={h} className="text-left px-3 py-2.5 font-medium text-gray-horizon-700">{h}</th>
+                  <th key={h} className="text-left px-3 py-2.5 font-medium text-ink/80">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {rows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50/50"}>
+                <tr key={i} className={i % 2 === 0 ? "bg-surface" : "bg-subtle/50"}>
                   {(["department", "language", "tuitionFee", "description"] as const).map((field) => (
                     <td key={field} className="px-2 py-1.5">
                       <input
@@ -129,7 +129,7 @@ export default function DepartmentsTable({ level, label, rows: rowsProp, onChang
                         value={row[field]}
                         onChange={(e) => updateCell(i, field, e.target.value)}
                         placeholder={field === "tuitionFee" ? "$0 / year" : field.charAt(0).toUpperCase() + field.slice(1)}
-                        className="w-full border border-transparent hover:border-gray-horizon-100 focus:border-blue rounded px-2 py-1 text-xs focus:outline-none transition-colors bg-transparent focus:bg-white"
+                        className="w-full border border-transparent hover:border-line focus:border-brand-500 rounded px-2 py-1 text-xs focus:outline-none transition-colors bg-transparent focus:bg-surface"
                       />
                     </td>
                   ))}

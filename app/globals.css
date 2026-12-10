@@ -2,14 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─────────────────────────────────────────────
+   Design tokens
+   Blue + white from the logo, yellow from the brand's Instagram.
+   ───────────────────────────────────────────── */
 :root {
+  --surface: 255 255 255;   /* page background */
+  --subtle: 246 249 253;    /* soft section background */
+  --ink: 11 27 51;          /* headings / body text */
+  --muted: 84 99 122;       /* secondary text (AA on white) */
+  --line: 228 234 242;      /* hairline borders */
+  --accent: 21 96 184;      /* primary blue (brand-600) */
+
+  /* legacy vars kept for the admin dashboard */
   --navy: #0D2B55;
   --navy-dark: #071829;
   --blue: #1A5FB4;
   --blue-light: #3A82D8;
   --gold: #F0A500;
   --gold-light: #FBBF24;
-
   --bg: #ffffff;
   --bg-secondary: #F7F8FC;
   --text-primary: #0D1B2E;
@@ -18,6 +29,13 @@
 }
 
 .dark {
+  --surface: 9 20 36;
+  --subtle: 13 27 47;
+  --ink: 232 238 247;
+  --muted: 148 163 187;
+  --line: 30 46 70;
+  --accent: 96 165 240;
+
   --bg: #0b1422;
   --bg-secondary: #111d2e;
   --text-primary: #e8edf5;
@@ -30,21 +48,108 @@ html {
 }
 
 body {
-  font-family: var(--font-dm-sans), sans-serif;
-  color: var(--text-primary);
-  background: var(--bg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: rgb(var(--ink));
+  background: rgb(var(--surface));
   line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
   transition: background 0.2s, color 0.2s;
 }
 
-/* Dark mode page backgrounds */
+::selection {
+  background: #FFC72C;
+  color: #0B1B33;
+}
+
+/* Dark mode overrides for legacy (admin) classes */
 .dark .bg-white { background-color: #111d2e !important; }
 .dark .bg-off-white { background-color: #0d1929 !important; }
 .dark .border-gray-horizon-100 { border-color: #1e2d42 !important; }
 .dark .text-navy-dark { color: #e8edf5 !important; }
 .dark .text-gray-horizon-500 { color: #8a96b0 !important; }
 .dark .text-gray-horizon-700 { color: #b0bac8 !important; }
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 md:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-[3px] w-5 rounded-full bg-sun;
+  }
+  .h-section {
+    @apply font-display text-[clamp(28px,3.2vw,40px)] font-bold leading-[1.15] tracking-[-0.02em] text-ink;
+  }
+  .lead {
+    @apply text-[17px] leading-[1.7] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-surface text-ink hover:border-brand-300 hover:text-accent;
+  }
+  .btn-sun {
+    @apply btn bg-sun text-brand-950 hover:bg-sun-deep;
+  }
+  .btn-dark {
+    @apply btn bg-brand-950 text-white hover:bg-brand-900;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-surface shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift dark:hover:border-brand-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-md bg-brand-50 px-2 py-0.5 text-[12px] font-medium text-brand-700 dark:bg-brand-900/50 dark:text-brand-200;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 dark:focus:ring-brand-900;
+  }
+
+  /* Long-form content (services, blog posts) */
+  .rich {
+    @apply text-[17px] leading-[1.8] text-muted;
+  }
+  .rich h1,
+  .rich h2,
+  .rich h3 {
+    @apply font-display font-bold tracking-[-0.01em] text-ink;
+  }
+  .rich h1 { @apply mb-4 mt-10 text-3xl; }
+  .rich h2 { @apply mb-3 mt-10 text-2xl first:mt-0; }
+  .rich h3 { @apply mb-2 mt-8 text-xl; }
+  .rich p { @apply mb-5; }
+  .rich ul,
+  .rich ol { @apply mb-6 flex flex-col gap-2.5 pl-0; }
+  .rich ul > li {
+    @apply relative list-none pl-7;
+  }
+  .rich ul > li::before {
+    content: "";
+    @apply absolute left-0 top-[0.7em] h-2 w-2 rounded-full bg-sun;
+  }
+  .rich ol { @apply list-decimal pl-6; }
+  .rich strong { @apply font-semibold text-ink; }
+  .rich a { @apply font-medium text-accent underline decoration-brand-200 underline-offset-4 hover:decoration-accent; }
+  .rich img { @apply my-8 rounded-xl border border-line; }
+  .rich blockquote { @apply my-6 border-l-4 border-sun pl-5 italic text-ink; }
+}
 
 @layer utilities {
   .text-balance {

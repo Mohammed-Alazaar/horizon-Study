@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHeader from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Horizon Group",
+  title: "Privacy Policy",
   description:
     "Horizon Group Privacy Policy — how we collect, process, and protect your personal data in accordance with Turkish Law No. 6698 (KVKK).",
 };
@@ -52,58 +53,48 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-off-white dark:bg-[#0b1422]">
-      {/* Hero */}
-      <section className="py-20 px-[5%] bg-gradient-to-br from-navy-dark to-navy text-white text-center">
-        <p className="text-[13px] font-medium text-gold uppercase tracking-[0.15em] mb-3">
-          Legal
-        </p>
-        <h1 className="font-display text-[clamp(28px,4vw,48px)] font-bold leading-tight mb-4">
-          Privacy Policy
-        </h1>
-        <p className="text-white/60 text-sm max-w-xl mx-auto">
-          In accordance with Turkish Law No. 6698 on the Protection of Personal Data (KVKK)
-        </p>
-        <p className="text-white/40 text-xs mt-4">Effective date: 18 April 2025</p>
-      </section>
+    <>
+      <PageHeader eyebrow="Legal" title="Privacy Policy" description="In accordance with Turkish Law No. 6698 on the Protection of Personal Data (KVKK)">
+        <p className="mt-4 text-[13px] text-muted">Effective date: 18 April 2025</p>
+      </PageHeader>
 
-      {/* Content */}
-      <section className="py-16 px-[5%] max-w-3xl mx-auto">
-        <div className="bg-white dark:bg-[#111d2e] rounded-2xl shadow-[0_12px_40px_rgba(13,27,46,0.08)] p-8 md:p-12 flex flex-col gap-10">
-          <p className="text-gray-horizon-500 dark:text-white/60 text-sm leading-relaxed">
-            Horizon Group Study Services values your privacy. This Privacy Policy explains what
+      <section className="section">
+        <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-[240px_1fr]">
+          <nav aria-label="On this page" className="hidden lg:sticky lg:top-32 lg:block lg:self-start">
+            <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">On this page</div>
+            <ul className="flex flex-col gap-1 border-l border-line">
+              {sections.map((s, i) => (
+                <li key={s.title}>
+                  <a href={`#s${i + 1}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-[13px] text-muted hover:border-sun hover:text-ink">
+                    {s.title.replace(/^\d+\.\s*/, "")}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="max-w-3xl">
+            <p className="mb-10 text-[17px] leading-[1.8] text-muted">
+              Horizon Group Study Services values your privacy. This Privacy Policy explains what
             personal data we collect, why we collect it, how we use and protect it, and the rights
             you hold as a data subject under Turkish law. Please read it carefully before using our
             website or engaging our services.
-          </p>
-
-          {sections.map((s) => (
-            <div key={s.title}>
-              <h2 className="font-display text-[18px] font-semibold text-navy dark:text-white mb-3">
-                {s.title}
-              </h2>
-              <p className="text-gray-horizon-500 dark:text-white/60 text-sm leading-relaxed whitespace-pre-line">
-                {s.body}
-              </p>
+            </p>
+            <div className="flex flex-col divide-y divide-line">
+              {sections.map((s, i) => (
+                <div key={s.title} id={`s${i + 1}`} className="scroll-mt-32 py-8 first:pt-0">
+                  <h2 className="mb-3 font-display text-[20px] font-bold text-ink">{s.title}</h2>
+                  <p className="whitespace-pre-line text-[15px] leading-[1.8] text-muted">{s.body}</p>
+                </div>
+              ))}
             </div>
-          ))}
-
-          <div className="border-t border-gray-horizon-100 dark:border-white/10 pt-8 flex flex-col sm:flex-row gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center bg-gold hover:bg-gold-light text-navy-dark font-semibold text-sm px-6 py-3 rounded-lg transition-colors"
-            >
-              Contact Us
-            </Link>
-            <Link
-              href="/terms"
-              className="inline-flex items-center justify-center border border-navy/20 dark:border-white/10 text-navy dark:text-white/80 font-semibold text-sm px-6 py-3 rounded-lg hover:bg-navy/5 dark:hover:bg-white/5 transition-colors"
-            >
-              Terms of Service
-            </Link>
+            <div className="mt-6 flex flex-col gap-3 border-t border-line pt-8 sm:flex-row">
+              <Link href="/contact" className="btn-primary">Contact Us</Link>
+              <Link href="/terms" className="btn-outline">Terms of Service</Link>
+            </div>
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }

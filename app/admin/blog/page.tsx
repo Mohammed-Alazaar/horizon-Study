@@ -1,12 +1,10 @@
 import BlogManager from "@/components/admin/BlogManager";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 
 export default function AdminBlogPage() {
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="font-display text-2xl font-bold text-navy-dark mb-1">Blog Posts</h1>
-        <p className="text-gray-horizon-500 text-sm">Create and manage blog articles.</p>
-      </div>
+    <div className="mx-auto max-w-6xl p-6 md:p-10">
+      <AdminPageHeader title="Blog Posts" description="Create and manage blog articles." />
       <BlogManager />
     </div>
   );

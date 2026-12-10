@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import Icon from "@/components/ui/Icon";
+import { site } from "@/lib/site";
 
 const navLinks = [
   { href: "/services", label: "Services" },
@@ -14,84 +17,115 @@ const navLinks = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => setMobileOpen(false), [pathname]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[rgba(7,24,41,0.97)] backdrop-blur-[10px] border-b border-white/[0.07] h-[68px] px-[5%] flex items-center justify-between">
-      <Link href="/" className="flex items-center gap-2.5 no-underline">
-        <Image src="/logo.png" alt="Horizon Group" width={38} height={38} className="object-contain" priority />
-        <div>
-          <div className="font-display text-[17px] font-semibold text-white leading-tight">
-            Horizon Group
-          </div>
-          <div className="text-[10px] font-light text-gray-horizon-300 tracking-widest uppercase">
-            Study Services
+    <header className="sticky top-0 z-50">
+      {/* Utility bar: verifiable contact details build trust at first glance */}
+      <div className="hidden bg-brand-950 text-[13px] text-white/75 md:block">
+        <div className="container-site flex h-9 items-center justify-between">
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
+            <Icon name="pin" className="h-3.5 w-3.5 text-sun" />
+            {site.address}
+          </a>
+          <div className="flex items-center gap-6">
+            <a href={`tel:${site.phones[0].tel}`} className="flex items-center gap-2 hover:text-white">
+              <Icon name="phone" className="h-3.5 w-3.5 text-sun" />
+              {site.phones[0].display}
+            </a>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white">
+              <Icon name="mail" className="h-3.5 w-3.5 text-sun" />
+              {site.email}
+            </a>
           </div>
         </div>
-      </Link>
-
-      {/* Desktop links */}
-      <ul className="hidden md:flex items-center gap-8 list-none">
-        {navLinks.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              className="text-white/75 no-underline text-sm font-normal tracking-wide hover:text-white transition-colors"
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
-        <li><ThemeToggle /></li>
-        <li>
-          <Link
-            href="/contact"
-            className="bg-gold text-navy-dark px-[22px] py-[9px] rounded-md text-sm font-medium hover:bg-gold-light transition-colors"
-          >
-            Contact Us
-          </Link>
-        </li>
-      </ul>
-
-      {/* Mobile right side */}
-      <div className="md:hidden flex items-center gap-2">
-        <ThemeToggle />
-        <button
-          className="text-white p-2"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {mobileOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
       </div>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="absolute top-[68px] left-0 right-0 bg-navy-dark border-t border-white/[0.07] py-4 px-[5%] flex flex-col gap-4 md:hidden">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-white/75 text-sm hover:text-white transition-colors"
-              onClick={() => setMobileOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            className="bg-gold text-navy-dark px-5 py-2 rounded-md text-sm font-medium w-fit hover:bg-gold-light transition-colors"
-            onClick={() => setMobileOpen(false)}
-          >
-            Contact Us
+      <nav className="border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+        <div className="container-site flex h-[72px] items-center justify-between">
+          <Link href="/" className="flex items-center gap-3" aria-label="Horizon Group – Home">
+            <Image src="/logo.png" alt="" width={44} height={44} className="h-11 w-auto object-contain" priority />
+            <div className="leading-none">
+              <div className="font-display text-[18px] font-bold tracking-[-0.01em] text-ink">Horizon Group</div>
+              <div className="mt-1 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{site.tagline}</div>
+            </div>
           </Link>
+
+          {/* Desktop */}
+          <div className="hidden items-center gap-1 md:flex">
+            <ul className="flex items-center gap-1">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={`relative rounded-md px-3.5 py-2 text-[15px] font-medium transition-colors ${
+                      isActive(link.href) ? "text-accent" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {link.label}
+                    {isActive(link.href) && (
+                      <span className="absolute inset-x-3.5 -bottom-[17px] h-[3px] rounded-t bg-sun" />
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <span className="mx-2 h-6 w-px bg-line" />
+            <ThemeToggle />
+            <Link href="/contact" className="btn-primary ml-2 px-4 py-2.5 text-[14px]">
+              Free Consultation
+            </Link>
+          </div>
+
+          {/* Mobile */}
+          <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggle />
+            <button
+              className="rounded-md p-2 text-ink"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+            >
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {mobileOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 7h16M4 12h16M4 17h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
-      )}
-    </nav>
+
+        {mobileOpen && (
+          <div className="border-t border-line bg-surface md:hidden">
+            <div className="container-site flex flex-col py-3">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`border-b border-line py-3.5 text-[16px] font-medium last:border-0 ${
+                    isActive(link.href) ? "text-accent" : "text-ink"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link href="/contact" className="btn-primary mt-3">
+                Free Consultation
+              </Link>
+              <a href={`tel:${site.phones[0].tel}`} className="mt-4 flex items-center gap-2 text-[14px] text-muted">
+                <Icon name="phone" className="h-4 w-4 text-accent" /> {site.phones[0].display}
+              </a>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
   );
 }

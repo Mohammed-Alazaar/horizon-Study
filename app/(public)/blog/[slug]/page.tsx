@@ -4,6 +4,7 @@ import Link from "next/link";
 import sanitizeHtml from "sanitize-html";
 import { connectDB } from "@/lib/mongodb";
 import BlogPost from "@/models/BlogPost";
+import Icon from "@/components/ui/Icon";
 
 async function getPost(slug: string) {
   try {
@@ -33,37 +34,42 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <section className="py-20 px-[5%] text-white relative" style={{ background: post.coverColor ?? "linear-gradient(135deg,#1A3D6E,#2A6DB5)" }}>
-        {post.coverUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.coverUrl} alt={post.title} className="absolute inset-0 w-full h-full object-cover opacity-30" />
-        )}
-        <div className="max-w-3xl relative z-10">
-          <span className="text-[11px] font-medium tracking-[0.8px] uppercase text-gold-light bg-black/30 px-2.5 py-1 rounded mb-4 inline-block">{post.category}</span>
-          <h1 className="font-display text-[clamp(26px,3.5vw,42px)] font-bold mb-4 leading-tight">{post.title}</h1>
-          <div className="flex items-center gap-3 text-white/60 text-sm">
-            <span>{post.author}</span>
-            <span>·</span>
-            <span>{post.readTime} min read</span>
-            <span>·</span>
-            <span>{new Date(post.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
+      <section className="border-b border-line bg-subtle">
+        <div className="container-site max-w-3xl py-14 md:py-20">
+          <Link href="/blog" className="mb-8 inline-flex items-center gap-2 text-[14px] font-medium text-muted hover:text-accent">
+            <Icon name="arrowLeft" className="h-4 w-4" /> Back to blog
+          </Link>
+          {post.category && <div className="eyebrow mb-4 block">{post.category}</div>}
+          <h1 className="font-display text-[clamp(30px,4vw,46px)] font-bold leading-[1.12] tracking-[-0.025em] text-ink text-balance">
+            {post.title}
+          </h1>
+          {post.excerpt && <p className="lead mt-5">{post.excerpt}</p>}
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-muted">
+            <span className="font-medium text-ink">{post.author}</span>
+            <span className="inline-flex items-center gap-1.5"><Icon name="calendar" className="h-4 w-4" />
+              {new Date(post.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+            </span>
+            <span className="inline-flex items-center gap-1.5"><Icon name="clock" className="h-4 w-4" /> {post.readTime} min read</span>
           </div>
         </div>
       </section>
 
-      <section className="py-16 px-[5%]">
-        <div className="max-w-3xl mx-auto">
-          <article
-            className="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-navy-dark prose-p:text-gray-horizon-500 prose-li:text-gray-horizon-500 prose-a:text-blue"
-            dangerouslySetInnerHTML={{ __html: safeContent }}
-          />
-          <div className="mt-10 pt-8 border-t border-gray-horizon-100 flex gap-4">
-            <Link href="/blog" className="border border-gray-horizon-300 text-gray-horizon-700 px-5 py-2.5 rounded-lg text-sm hover:border-navy transition-colors">
-              ← Back to Blog
-            </Link>
-            <Link href="/contact" className="bg-gold text-navy-dark px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-gold-light transition-colors">
-              Free Consultation
-            </Link>
+      {post.coverUrl && (
+        <div className="container-site max-w-4xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={post.coverUrl} alt={post.title} className="mt-10 aspect-[16/8] w-full rounded-xl border border-line object-cover" />
+        </div>
+      )}
+
+      <section className="py-14 md:py-16">
+        <div className="container-site max-w-3xl">
+          <article className="rich" dangerouslySetInnerHTML={{ __html: safeContent }} />
+          <div className="mt-14 flex flex-col items-start justify-between gap-5 rounded-xl border border-line bg-subtle p-7 sm:flex-row sm:items-center">
+            <div>
+              <div className="text-[17px] font-semibold text-ink">Have a question about your case?</div>
+              <div className="text-[15px] text-muted">Book a free consultation with our team in Ankara.</div>
+            </div>
+            <Link href="/contact" className="btn-primary whitespace-nowrap">Free Consultation</Link>
           </div>
         </div>
       </section>

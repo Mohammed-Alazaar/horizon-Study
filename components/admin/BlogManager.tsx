@@ -109,7 +109,7 @@ export default function BlogManager() {
       <div className="flex justify-end mb-6">
         <button
           onClick={() => { setEditing({ ...empty, _id: "", createdAt: "" }); setIsNew(true); }}
-          className="bg-gold text-navy-dark px-4 py-2 rounded-lg text-sm font-medium hover:bg-gold-light transition-colors"
+          className="bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors"
         >
           + New Post
         </button>
@@ -118,17 +118,20 @@ export default function BlogManager() {
       {error && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm mb-4">{error}</div>}
 
       {loading ? (
-        <div className="text-center py-16 text-gray-horizon-500">Loading...</div>
+        <div className="text-center py-16 text-muted">Loading...</div>
       ) : posts.length === 0 ? (
-        <div className="text-center py-16 text-gray-horizon-500">No posts yet. Create your first article.</div>
+        <div className="text-center py-16 text-muted">No posts yet. Create your first article.</div>
       ) : (
         <div className="flex flex-col gap-3">
           {posts.map((post) => (
-            <div key={post._id} className="bg-white rounded-xl border border-gray-horizon-100 p-5 flex items-center gap-4">
-              <div className="w-12 h-10 rounded-lg shrink-0" style={{ background: post.coverColor }} />
+            <div key={post._id} className="bg-surface rounded-xl border border-line p-5 flex items-center gap-4">
+              <div className="w-14 h-10 rounded-lg shrink-0 overflow-hidden border border-line bg-brand-50 dark:bg-brand-900/40">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {post.coverUrl && <img src={post.coverUrl} alt="" className="h-full w-full object-cover" />}
+              </div>
               <div className="flex-1 min-w-0">
-                <div className="font-medium text-navy-dark text-sm truncate">{post.title}</div>
-                <div className="text-xs text-gray-horizon-500">
+                <div className="font-medium text-ink text-sm truncate">{post.title}</div>
+                <div className="text-xs text-muted">
                   {post.category} · {post.readTime} min read ·{" "}
                   {new Date(post.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
                 </div>
@@ -136,12 +139,12 @@ export default function BlogManager() {
               <div className="flex gap-2 items-center shrink-0">
                 <button
                   onClick={() => togglePublish(post)}
-                  className={`text-xs px-3 py-1.5 rounded-lg border transition-colors ${post.published ? "border-green-200 text-green-700 hover:border-red-200 hover:text-red-600" : "border-gray-horizon-100 text-gray-horizon-500 hover:border-green-200 hover:text-green-700"}`}
+                  className={`text-xs px-3 py-1.5 rounded-lg border transition-colors ${post.published ? "border-green-200 text-green-700 hover:border-red-200 hover:text-red-600" : "border-line text-muted hover:border-green-200 hover:text-green-700"}`}
                 >
                   {post.published ? "Published" : "Draft"}
                 </button>
                 <button onClick={() => { setEditing(post); setIsNew(false); }}
-                  className="text-xs border border-gray-horizon-100 px-3 py-1.5 rounded-lg hover:border-blue transition-colors">
+                  className="text-xs border border-line px-3 py-1.5 rounded-lg hover:border-brand-300 transition-colors">
                   Edit
                 </button>
                 <button onClick={() => handleDelete(post._id)} disabled={deleting === post._id}
@@ -157,16 +160,16 @@ export default function BlogManager() {
       {/* Editor modal */}
       {editing && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center overflow-auto py-6 px-4">
-          <div className="bg-white rounded-2xl p-8 w-full max-w-4xl">
-            <h2 className="font-display text-xl font-bold text-navy-dark mb-6">{isNew ? "New Post" : "Edit Post"}</h2>
+          <div className="bg-surface rounded-xl p-8 w-full max-w-4xl">
+            <h2 className="font-display text-xl font-bold text-ink mb-6">{isNew ? "New Post" : "Edit Post"}</h2>
 
             <div className="flex flex-col gap-4">
               <Field label="Title *" value={editing.title} onChange={(v) => setEditing({ ...editing, title: v })} />
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-gray-horizon-700 mb-1">Category</label>
+                  <label className="block text-xs font-medium text-ink/80 mb-1">Category</label>
                   <select value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })}
-                    className="w-full border border-gray-horizon-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue">
+                    className="w-full border border-line rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500">
                     {categories.map((c) => <option key={c}>{c}</option>)}
                   </select>
                 </div>
@@ -175,14 +178,14 @@ export default function BlogManager() {
               </div>
               <Field label="Author" value={editing.author} onChange={(v) => setEditing({ ...editing, author: v })} />
               <div>
-                <label className="block text-xs font-medium text-gray-horizon-700 mb-1">Excerpt</label>
+                <label className="block text-xs font-medium text-ink/80 mb-1">Excerpt</label>
                 <textarea rows={2} value={editing.excerpt} onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })}
-                  className="w-full border border-gray-horizon-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue resize-none" />
+                  className="w-full border border-line rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500 resize-none" />
               </div>
 
               {/* TinyMCE rich text editor */}
               <div>
-                <label className="block text-xs font-medium text-gray-horizon-700 mb-1">Content</label>
+                <label className="block text-xs font-medium text-ink/80 mb-1">Content</label>
                 <Editor
                   apiKey={process.env.NEXT_PUBLIC_TINYMCE_API_KEY}
                   onInit={(_evt: any, editor: any) => { editorRef.current = editor; }}
@@ -200,33 +203,32 @@ export default function BlogManager() {
                       "alignleft aligncenter alignright alignjustify | " +
                       "bullist numlist outdent indent | link image | " +
                       "removeformat code | help",
-                    content_style: "body { font-family: DM Sans, sans-serif; font-size: 15px; color: #1a1a2e; }",
+                    content_style: "body { font-family: Inter, system-ui, sans-serif; font-size: 15px; color: #0B1B33; }",
                     branding: false,
                     resize: true,
                   }}
                 />
               </div>
 
-              <Field label="Cover Color (CSS gradient)" value={editing.coverColor} onChange={(v) => setEditing({ ...editing, coverColor: v })} />
               <div>
-                <label className="block text-xs font-medium text-gray-horizon-700 mb-1">Cover Image</label>
+                <label className="block text-xs font-medium text-ink/80 mb-1">Cover Image</label>
                 <ImageUpload value={editing.coverUrl} folder="horizon-study/blog"
                   onUpload={(url) => setEditing({ ...editing, coverUrl: url })} />
               </div>
               <div className="flex items-center gap-2">
                 <input type="checkbox" id="published" checked={editing.published}
                   onChange={(e) => setEditing({ ...editing, published: e.target.checked })} className="w-4 h-4" />
-                <label htmlFor="published" className="text-sm text-gray-horizon-700">Publish immediately</label>
+                <label htmlFor="published" className="text-sm text-ink/80">Publish immediately</label>
               </div>
             </div>
 
             <div className="flex gap-3 mt-6">
               <button onClick={handleSave} disabled={saving}
-                className="bg-gold text-navy-dark px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-gold-light transition-colors disabled:opacity-60 flex items-center gap-2">
+                className="bg-brand-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors disabled:opacity-60 flex items-center gap-2">
                 {saving ? <><svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>Saving...</> : "Save Post"}
               </button>
               <button onClick={() => setEditing(null)}
-                className="border border-gray-horizon-100 text-gray-horizon-700 px-6 py-2.5 rounded-lg text-sm hover:border-navy transition-colors">
+                className="border border-line text-ink/80 px-6 py-2.5 rounded-lg text-sm hover:border-brand-300 transition-colors">
                 Cancel
               </button>
             </div>
@@ -240,9 +242,9 @@ export default function BlogManager() {
 function Field({ label, value, onChange, type = "text" }: { label: string; value: string; onChange: (v: string) => void; type?: string }) {
   return (
     <div>
-      <label className="block text-xs font-medium text-gray-horizon-700 mb-1">{label}</label>
+      <label className="block text-xs font-medium text-ink/80 mb-1">{label}</label>
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)}
-        className="w-full border border-gray-horizon-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue transition-colors" />
+        className="w-full border border-line rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500 transition-colors" />
     </div>
   );
 }

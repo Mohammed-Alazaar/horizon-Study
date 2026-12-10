@@ -1,70 +1,94 @@
 import type { Metadata } from "next";
 import CTASection from "@/components/home/CTASection";
+import PageHeader from "@/components/ui/PageHeader";
+import Icon from "@/components/ui/Icon";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
   description: "Learn about Horizon Group — Ankara's trusted partner for study services and document legalization.",
 };
 
+const stats = [
+  { num: "500+", label: "Students enrolled" },
+  { num: "10+", label: "Years of experience" },
+  { num: "5", label: "Partner universities" },
+  { num: "All", label: "Languages" },
+];
+
 export default function AboutPage() {
   return (
     <>
-      <section className="py-20 px-[5%] bg-gradient-to-br from-navy-dark to-navy text-white text-center">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-xs font-medium tracking-[2px] uppercase text-gold-light mb-3">About Us</div>
-          <h1 className="font-display text-[clamp(32px,4vw,52px)] font-bold mb-4">Who We Are</h1>
-          <p className="text-white/65 text-lg leading-relaxed">
-            Horizon Group is Ankara&apos;s leading provider of certified translation, university admissions guidance, and document legalization services.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="About us"
+        title="Who we are"
+        description="Horizon Group is Ankara's leading provider of certified translation, university admissions guidance, and document legalization services."
+      />
 
-      <section className="py-20 px-[5%]">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <section className="section">
+        <div className="container-site grid grid-cols-1 items-start gap-14 md:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
-            <h2 className="font-display text-3xl font-bold text-navy-dark mb-5">Our Story</h2>
-            <p className="text-gray-horizon-500 leading-relaxed mb-4">
-              Founded in Ankara with a mission to bridge the gap between international students and Turkish higher education, Horizon Group has grown into a trusted name for students from across the Arab world and beyond.
-            </p>
-            <p className="text-gray-horizon-500 leading-relaxed mb-4">
-              We understand the challenges of studying abroad — the paperwork, the language barriers, the unfamiliar systems. Our team of certified translators, admissions specialists, and document experts handles all of it, so you can focus on your studies.
-            </p>
-            <p className="text-gray-horizon-500 leading-relaxed">
-              With over 10 years of experience and 500+ students successfully enrolled, we&apos;ve built direct partnerships with 5 of Ankara&apos;s leading private universities.
-            </p>
+            <div className="eyebrow mb-4">Our story</div>
+            <h2 className="h-section mb-6">Bridging international students and Turkish higher education</h2>
+            <div className="flex flex-col gap-5 text-[17px] leading-[1.8] text-muted">
+              <p>
+                Founded in Ankara with a mission to bridge the gap between international students and Turkish higher education, Horizon Group has grown into a trusted name for students from across the Arab world and beyond.
+              </p>
+              <p>
+                We understand the challenges of studying abroad — the paperwork, the language barriers, the unfamiliar systems. Our team of certified translators, admissions specialists, and document experts handles all of it, so you can focus on your studies.
+              </p>
+              <p>
+                With over 10 years of experience and 500+ students successfully enrolled, we&apos;ve built direct partnerships with 5 of Ankara&apos;s leading private universities.
+              </p>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { num: "500+", label: "Students Enrolled" },
-              { num: "10+", label: "Years Experience" },
-              { num: "5", label: "Partner Universities" },
-              { num: "All", label: "Languages" },
-            ].map((s) => (
-              <div key={s.label} className="bg-off-white rounded-2xl p-6 text-center">
-                <div className="font-display text-[36px] font-bold text-gold leading-none mb-2">{s.num}</div>
-                <div className="text-sm text-gray-horizon-500">{s.label}</div>
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+            {stats.map((s) => (
+              <div key={s.label} className="bg-surface p-7">
+                <div className="font-display text-[40px] font-extrabold leading-none tracking-[-0.03em] text-accent">{s.num}</div>
+                <div className="mt-3 text-[14px] text-muted">{s.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 px-[5%] bg-off-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-display text-3xl font-bold text-navy-dark mb-3">Our Location</h2>
-          <p className="text-gray-horizon-500 mb-6">Visit us at our office in central Ankara.</p>
-          <div className="bg-white rounded-2xl p-8 border border-gray-horizon-100 inline-block text-left">
-            <div className="flex flex-col gap-2 text-sm text-gray-horizon-700">
-              <span>📍 Meşrutiyet Cad. 10/59, Çankaya – Ankara, Turkey</span>
-              <span><a href="tel:+905342154651" className="text-blue hover:underline">📞 0534 215 46 51</a></span>
-              <span><a href="tel:+905398870830" className="text-blue hover:underline">📞 0539 887 08 30</a></span>
-              <span><a href="https://www.horizonstudy.org" className="text-blue hover:underline">🌐 www.horizonstudy.org</a></span>
-            </div>
+      <section className="section border-t border-line bg-subtle">
+        <div className="container-site grid grid-cols-1 items-center gap-10 md:grid-cols-2">
+          <div>
+            <div className="eyebrow mb-4">Our location</div>
+            <h2 className="h-section mb-4">Visit us in central Ankara</h2>
+            <p className="lead">Book a free consultation in person at our office or by phone — no commitment required.</p>
+          </div>
+          <div className="card divide-y divide-line">
+            <ContactRow icon="pin" label="Address" value={site.address} href={site.mapsUrl} external />
+            {site.phones.map((p, i) => (
+              <ContactRow key={p.tel} icon="phone" label={`Phone ${i + 1}`} value={p.display} href={`tel:${p.tel}`} />
+            ))}
+            <ContactRow icon="globe" label="Website" value={site.website.display} href={site.website.href} />
           </div>
         </div>
       </section>
 
       <CTASection />
     </>
+  );
+}
+
+function ContactRow({ icon, label, value, href, external }: { icon: string; label: string; value: string; href: string; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="flex items-center gap-4 px-6 py-5 transition-colors hover:bg-subtle"
+    >
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-accent dark:bg-brand-900/50">
+        <Icon name={icon} className="h-5 w-5" />
+      </span>
+      <span>
+        <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted">{label}</span>
+        <span className="block text-[15px] font-medium text-ink">{value}</span>
+      </span>
+    </a>
   );
 }
